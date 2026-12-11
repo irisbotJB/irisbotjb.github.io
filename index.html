@@ -176,6 +176,26 @@ details p{color:var(--soft);padding:0 34px 20px 2px;max-width:66ch}
 #vistas .ic{color:var(--or);width:22px;height:22px}
 #vistas[hidden]{display:none}
 #fija{display:none}
+/* salida de TikTok hacia WhatsApp */
+#en-tiktok{background:#fff;color:var(--on);font-weight:600;font-size:15px;line-height:1.35;padding:11px max(5vw,18px)}
+#en-tiktok[hidden]{display:none}
+#en-tiktok b,#salida b{font-weight:800}
+#salida{width:min(440px,calc(100vw - 24px));max-height:none;margin:12px auto auto;padding:20px;border:0;border-radius:24px;background:#fff;color:var(--on)}
+#salida::backdrop{background:rgba(12,7,7,.86)}
+#salida .sube{display:flex;justify-content:flex-end;color:var(--or2);margin:-6px 2px -22px 0;pointer-events:none}
+#salida .sube svg{width:56px;height:56px;fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;animation:sube 1.1s ease-in-out infinite}
+@keyframes sube{50%{transform:translateY(-8px)}}
+#salida h2{font-size:27px;padding-right:66px}
+#salida ol{list-style:none;counter-reset:s;padding:0;margin:18px 0;display:grid;gap:14px}
+#salida li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;font-size:17px;line-height:1.35;counter-increment:s}
+#salida li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--or);color:#fff;font-weight:800;font-size:19px;display:grid;place-items:center}
+#salida .pt{display:inline-flex;vertical-align:middle;padding:2px 9px;border-radius:9px;background:var(--on);color:#fff;font-weight:800;letter-spacing:2px}
+#salida .btns{gap:10px}
+#salida .btn{min-height:52px;font-size:18.700px;border:0;width:100%;font-family:inherit;cursor:pointer}
+#salida .b4{background:#f3e4de;color:var(--on)}
+#salida .x{background:none;color:var(--on);min-height:44px;font-size:16px;text-decoration:underline}
+#salida [role=status]{margin:0 0 12px;font-weight:800;color:#a82a08}
+#salida [role=status]:empty{display:none}
 #aviso{position:fixed;left:16px;right:16px;bottom:22px;z-index:9;margin:auto;max-width:400px;background:#fff;color:var(--on);font-weight:800;text-align:center;border-radius:16px;padding:14px 18px;opacity:0;transform:translateY(14px);pointer-events:none;transition:.2s}
 #aviso.on{opacity:1;transform:none}
 
@@ -200,7 +220,7 @@ main .hero{display:flex;flex-direction:column}
 #fija .btn{min-height:50px;font-size:18.7px;padding:8px 10px;border-radius:15px}
 #aviso{bottom:88px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.st,.st.on svg,.ojo,.mira,.bom{animation:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.st,.st.on svg,.ojo,.mira,.bom,#salida .sube svg{animation:none}}
 </style>
 </head>
 <body>
@@ -271,6 +291,7 @@ main .hero{display:flex;flex-direction:column}
 <g id="i-ojo"><path d="M2 12q4-7 10-7t10 7q-4 7-10 7T2 12z"/><circle cx="12" cy="12" r="3"/></g>
 </defs></svg>
 
+<p id="en-tiktok" hidden>Estás dentro de TikTok. Para entrar a WhatsApp toca <b>•••</b> arriba y elige <b>Abrir en el navegador</b>.</p>
 <div class="bar"><div class="in">
   <a class="logo" href="#inicio" aria-label="Canal De Sticker Tiktok JB, ir al inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#marca"/></svg><span>Sticker Tiktok JB</span></a>
   <nav aria-label="Secciones"><a href="#que-es">Qué es</a><a href="#pedir">Pedir</a><a href="#reglas">Reglas</a><a href="#videos">Videos</a><a href="#preguntas">Preguntas</a></nav>
@@ -375,6 +396,13 @@ main .hero{display:flex;flex-direction:column}
   <div class="by"><span>Hecho con 💜 por JB</span><a href="#inicio">Volver arriba</a></div>
 </div></footer>
 <div id="fija"><a class="btn b1" data-enlace="canal">Canal</a><a class="btn b2" data-enlace="comunidad">Comunidad</a></div>
+<dialog id="salida" aria-labelledby="salida-t">
+  <div class="sube" aria-hidden="true"><svg viewBox="0 0 56 56"><path d="M14 50Q42 46 42 10M30 21 42 8l11 13"/></svg></div>
+  <h2 id="salida-t">Falta un paso para llegar a WhatsApp</h2>
+  <ol><li><span>Toca los <span class="pt">•••</span> de arriba a la derecha.</span></li><li><span>Elige <b>Abrir en el navegador</b>. Te llevamos directo a <b id="salida-n">WhatsApp</b>.</span></li></ol>
+  <p role="status"></p>
+  <div class="btns"><button class="btn b4" type="button" id="salida-copiar">Copiar el enlace</button><a class="btn b4" id="salida-abrir">Probar abrir WhatsApp ya</a><button class="btn x" type="button" id="salida-cerrar">Cerrar</button></div>
+</dialog>
 <dialog id="cine" aria-label="Video"><button type="button">Cerrar</button></dialog>
 <div id="aviso" role="status"></div>
 
@@ -416,6 +444,44 @@ const CONTADOR = "stickersjb";
     else { a.href = "#"; a.addEventListener("click", e => { e.preventDefault(); avisar("Este enlace se activa muy pronto"); }); }
   };
   document.querySelectorAll("[data-enlace]").forEach(a => conectar(a, ENLACES[a.dataset.enlace]));
+
+  /* TikTok bloquea WhatsApp dentro de su navegador. Si la página se abre ahí, se guía a la persona
+     para salir al navegador del celular; al llegar con #ir-canal o #ir-comunidad entra directo. */
+  const enTikTok = /musical_ly|bytedancewebview|bytelocale|trill_|tiktok|aweme|ttwebview/i.test(navigator.userAgent);
+  const destino = (location.hash.match(/^#ir-(canal|comunidad)$/) || [])[1];
+  if (enTikTok) {
+    const android = /android/i.test(navigator.userAgent);
+    const salida = document.getElementById("salida"), estado = salida.querySelector("[role=status]"), abrir = document.getElementById("salida-abrir");
+    let url = "";
+    document.getElementById("en-tiktok").hidden = false;
+    const mostrar = k => {
+      url = ENLACES[k];
+      estado.textContent = "";
+      document.getElementById("salida-n").textContent = k === "canal" ? "el canal" : "la comunidad";
+      const sin = url.replace("https://", "");
+      abrir.href = android ? "intent://" + sin + "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end" : "x-safari-https://" + sin;
+      history.replaceState(null, "", "#ir-" + k);
+      if (!salida.open) salida.showModal();
+    };
+    document.querySelectorAll('[data-enlace="canal"],[data-enlace="comunidad"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); mostrar(a.dataset.enlace); }));
+    abrir.addEventListener("click", () => setTimeout(() => { if (!document.hidden) estado.textContent = "TikTok no dejó abrirlo. Usa los ••• de arriba."; }, 1500));
+    document.getElementById("salida-copiar").addEventListener("click", async () => {
+      let ok = false;
+      const t = document.createElement("textarea");
+      t.value = url; t.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:.01;font-size:16px";
+      salida.append(t); t.focus(); t.select(); t.setSelectionRange(0, 999);
+      try { ok = document.execCommand("copy"); } catch (e) { /* se intenta de la otra forma */ }
+      t.remove();
+      if (!ok) try { await navigator.clipboard.writeText(url); ok = true; } catch (e) { /* se muestra el enlace */ }
+      estado.textContent = ok ? "Copiado. Pégalo en Chrome o Safari." : "Copia este enlace: " + url;
+    });
+    document.getElementById("salida-cerrar").addEventListener("click", () => salida.close());
+    salida.addEventListener("close", () => history.replaceState(null, "", location.pathname));
+    if (destino) mostrar(destino);
+  } else if (destino && listo(ENLACES[destino])) {
+    history.replaceState(null, "", location.pathname);
+    location.href = ENLACES[destino];
+  }
 
   const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
   const lista = document.getElementById("lista-videos");
