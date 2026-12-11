@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="IRIS, el bot de stickers, junto al nombre del canal">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#171011">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F04E23'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23fff'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23F04E23'/%3E%3Ccircle cx='32' cy='32' r='8.500' fill='%231b0c07'/%3E%3Ccircle cx='38' cy='26' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F04E23'/%3E%3Crect x='7' y='12' width='50' height='42' rx='17' fill='%23fff'/%3E%3Crect x='13' y='19' width='38' height='28' rx='12' fill='%231a1238'/%3E%3Cg fill='%235fe3e0'%3E%3Cellipse cx='24' cy='32' rx='4.500' ry='6'/%3E%3Cellipse cx='40' cy='32' rx='4.500' ry='6'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;800&family=Gabarito:wght@700;800&display=swap" rel="stylesheet">
@@ -25,7 +25,7 @@
 /* VOICE  juvenil y divertida, pero ordenada
    IDEA   una planilla de stickers troquelados: borde blanco grueso sobre papel naranja
    PICTURE cinco stickers ilustrados, con IRIS al centro; suenan al tocarlos
-   COLOUR negro cálido, naranja #F04E23, blanco; morado solo para el corazón
+   COLOUR negro cálido, naranja #F04E23, blanco; morado y turquesa solo en IRIS
    TYPE   Gabarito 800 + Figtree; Bagel Fat One solo dentro del sticker JAJA
    LAYOUT computador: título y botones arriba, planilla a todo el ancho; celular: título, planilla, botones */
 :root{color-scheme:dark;--bg:#171011;--up:#241a1b;--line:#43322f;--ink:#fff;--soft:#d9c9c4;--or:#F04E23;--or2:#dd4018;--on:#1b0c07;--pur:#8b5cf6;--disp:Gabarito,"Arial Rounded MT Bold",system-ui,sans-serif}
@@ -137,7 +137,15 @@ dd{color:var(--soft)}
 .vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
 .vid{display:grid;grid-template-columns:118px minmax(0,1fr);background:var(--up);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .thumb{position:relative;display:grid;place-items:center;min-height:184px;padding:10px;background:var(--or)}
-.thumb.n{background:#4a3431}.thumb.w{background:#ffd3c4}
+.thumb.n{background:#4a3431}.thumb.w{background:#ffd3c4}.thumb.morado{background:#4c2a9e}
+button.thumb{appearance:none;border:0;cursor:pointer;width:100%;color:inherit;font:inherit}
+.uno{grid-template-columns:minmax(0,1fr)!important}
+.uno .vid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.uno .thumb{min-height:340px}.uno .thumb>svg{width:min(250px,72%)}
+.uno .thumb i{width:60px;height:60px;left:18px;bottom:18px}.uno .thumb i svg{width:22px;height:22px;margin-left:4px}
+.uno .vid>div:last-child{padding:clamp(20px,4vw,48px);justify-content:center;gap:12px}.uno .vid h3{font-size:clamp(27px,3.4vw,38px)}.uno .vid p{font-size:17px;line-height:1.55;max-width:44ch}.uno .ver{margin-top:10px;min-height:52px;padding:10px 20px;font-size:18px}
+#cine{border:0;padding:0;background:none;width:min(340px,92vw);max-height:none;margin:auto}#cine::backdrop{background:rgba(12,7,7,.88)}
+#cine iframe{display:block;width:100%;height:min(600px,76vh);border:0;border-radius:20px;background:#000}
+#cine button{display:block;width:100%;min-height:50px;margin-top:12px;border:0;border-radius:15px;background:#fff;color:var(--on);font:800 17px Figtree,system-ui,sans-serif;cursor:pointer}
 .thumb svg{width:100%;height:auto;overflow:visible}
 .thumb i{position:absolute;left:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:#1b0c07;display:grid;place-items:center}.thumb i svg{width:13px;height:13px;fill:#fff;margin-left:2px}
 .vid>div:last-child{padding:16px;display:flex;flex-direction:column;gap:6px}
@@ -183,6 +191,7 @@ main .hero{display:flex;flex-direction:column}
 .ways,.vids,.rules{grid-template-columns:minmax(0,1fr)}
 .rules{gap:20px}.rules>div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center}.rules .e{width:64px;height:64px;font-size:32px;margin:0}
 .way{padding:20px}
+.uno .vid{grid-template-columns:minmax(0,1fr)}.uno .thumb{min-height:250px}.uno .thumb>svg{width:190px}.uno .ver{align-self:stretch;justify-content:center}
 #fija{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;position:fixed;inset:auto 0 0;z-index:6;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
 #fija.on{transform:none;visibility:visible}
 #fija .btn{min-height:50px;font-size:18.7px;padding:8px 10px;border-radius:15px}
@@ -195,18 +204,24 @@ main .hero{display:flex;flex-direction:column}
 
 <!-- ============ DIBUJOS DE LOS STICKERS (no hace falta tocar) ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<g id="marca"><rect width="64" height="64" rx="16" fill="#F04E23"/><circle cx="32" cy="32" r="22" fill="#fff"/><g class="mira"><circle cx="32" cy="32" r="16" fill="#F04E23"/><circle cx="32" cy="32" r="8.500" fill="#1b0c07"/><circle cx="38" cy="26" r="4" fill="#fff"/></g></g>
-<g id="k-iris"><path d="M150 66V34"/><circle cx="150" cy="26" r="12"/><rect x="48" y="58" width="204" height="162" rx="62"/><rect x="28" y="112" width="30" height="54" rx="12"/><rect x="242" y="112" width="30" height="54" rx="12"/><rect x="94" y="206" width="112" height="72" rx="28"/><path d="M204 240Q246 248 262 214"/><path d="M96 240Q62 250 58 272"/></g>
+<g id="marca"><rect width="64" height="64" rx="16" fill="#F04E23"/><path d="M32 18v-6" stroke="#1a1238" stroke-width="3"/><circle cx="32" cy="10" r="4" fill="#b79bff" stroke="#1a1238" stroke-width="2.500"/><rect x="9" y="17" width="46" height="37" rx="15" fill="#fff" stroke="#1a1238" stroke-width="3"/><rect x="15" y="24" width="34" height="23" rx="10" fill="#1a1238"/><g class="ojo" fill="#5fe3e0"><ellipse cx="25" cy="33.500" rx="3.300" ry="4.500"/><ellipse cx="39" cy="33.500" rx="3.300" ry="4.500"/></g><path d="M28.500 41q3.500 2.800 7 0" fill="none" stroke="#5fe3e0" stroke-width="2.200" stroke-linecap="round"/></g>
+<g id="k-iris"><path d="M150 66V34"/><circle cx="150" cy="26" r="14"/><rect x="52" y="60" width="196" height="154" rx="60"/><ellipse cx="50" cy="138" rx="21" ry="27"/><ellipse cx="250" cy="138" rx="21" ry="27"/><rect x="98" y="202" width="104" height="82" rx="32"/><path d="M106 232Q70 238 62 262"/><path d="M194 234Q244 232 254 200"/><circle cx="60" cy="266" r="15"/><circle cx="256" cy="196" r="15"/></g>
 <symbol id="s-iris" viewBox="0 0 300 300" overflow="visible">
 <use href="#k-iris" class="sh" transform="translate(7 10)"/><use href="#k-iris" class="cut"/>
-<g fill="none" stroke="#5a4143" stroke-width="15" stroke-linecap="round"><path d="M204 240Q246 248 262 214"/><path d="M96 240Q62 250 58 272"/><path d="M150 66V34" stroke-width="9"/></g>
-<circle cx="150" cy="26" r="12" fill="#F04E23"/><circle cx="146" cy="22" r="4" fill="#ffc2ae"/>
-<rect x="28" y="112" width="30" height="54" rx="12" fill="#F04E23"/><rect x="242" y="112" width="30" height="54" rx="12" fill="#b9320f"/>
-<rect x="94" y="206" width="112" height="72" rx="28" fill="#3b292b"/><path d="M170 206h8a28 28 0 0 1 28 28v16a28 28 0 0 1-28 28h-30q34-22 22-72z" fill="#2a1b1d"/>
-<path d="M150 262c-26-17-19-34-8-34 5 0 8 5 8 5s3-5 8-5c11 0 18 17-8 34z" fill="#8b5cf6"/>
-<rect x="48" y="58" width="204" height="162" rx="62" fill="#3b292b"/><path d="M190 58a62 62 0 0 1 62 62v38a62 62 0 0 1-62 62h-70q104-40 70-162z" fill="#2a1b1d"/><path d="M70 104q10-30 42-34" fill="none" stroke="#7b5c5e" stroke-width="7" stroke-linecap="round"/>
-<g class="ojo"><circle cx="150" cy="128" r="56" fill="#fff"/><g class="mira"><circle cx="150" cy="128" r="44" fill="#F04E23"/><circle cx="150" cy="128" r="33" fill="none" stroke="#ffab91" stroke-width="13" stroke-dasharray="3 7.4"/><circle cx="150" cy="128" r="22" fill="#1b0c07"/><circle cx="167" cy="111" r="11" fill="#fff"/><circle cx="137" cy="142" r="5" fill="#fff"/></g></g>
-<path d="M128 196q22 17 44 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="84" cy="186" r="9" fill="#F04E23"/><circle cx="216" cy="186" r="9" fill="#F04E23"/>
+<g stroke="#1a1238" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M150 66V36"/><circle cx="150" cy="26" r="12" fill="#b79bff"/>
+<ellipse cx="50" cy="138" rx="19" ry="25" fill="#F04E23"/><ellipse cx="250" cy="138" rx="19" ry="25" fill="#F04E23"/>
+<g fill="none"><path d="M106 232Q70 238 62 262M194 234Q244 232 254 200" stroke-width="28"/><path d="M106 232Q70 238 62 262M194 234Q244 232 254 200" stroke="#f7f4ff" stroke-width="14"/></g>
+<circle cx="60" cy="266" r="14" fill="#F04E23"/><circle cx="256" cy="196" r="14" fill="#F04E23"/>
+<rect x="98" y="202" width="104" height="82" rx="32" fill="#f7f4ff"/>
+<rect x="52" y="60" width="196" height="154" rx="60" fill="#f7f4ff"/></g>
+<path d="M212 70q32 14 32 52v32q0 56-56 56h-60q92-12 84-140z" fill="#dcd4f7"/><path d="M190 222q8 8 8 18v12q0 28-28 28h-16q34-16 36-58z" fill="#dcd4f7"/>
+<path d="M76 100q10-24 36-28" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+<path d="M150 268c-27-17-20-36-8-36 5 0 8 5 8 5s3-5 8-5c12 0 19 19-8 36z" fill="#8b5cf6" stroke="#1a1238" stroke-width="5" stroke-linejoin="round"/>
+<rect x="74" y="86" width="152" height="106" rx="42" fill="#1a1238"/><path d="M94 112q8-14 24-16" fill="none" stroke="#4a3d80" stroke-width="6" stroke-linecap="round"/>
+<g class="mira"><g class="ojo"><ellipse cx="118" cy="134" rx="14" ry="20" fill="#5fe3e0"/><ellipse cx="182" cy="134" rx="14" ry="20" fill="#5fe3e0"/><circle cx="123" cy="126" r="5" fill="#fff"/><circle cx="187" cy="126" r="5" fill="#fff"/></g></g>
+<ellipse cx="97" cy="162" rx="10" ry="6.500" fill="#ff8d7a"/><ellipse cx="203" cy="162" rx="10" ry="6.500" fill="#ff8d7a"/>
+<path d="M134 164q16 14 32 0" fill="none" stroke="#5fe3e0" stroke-width="7" stroke-linecap="round"/>
 </symbol>
 <g id="k-gato"><ellipse cx="120" cy="138" rx="90" ry="78"/><path d="M40 118 38 38 100 72zM200 118 202 38 140 72z"/></g>
 <symbol id="s-gato" viewBox="0 0 240 240" overflow="visible">
@@ -326,7 +341,7 @@ main .hero{display:flex;flex-direction:column}
 
 <section class="band" id="videos"><div class="in">
   <h2>Videos de referencia</h2>
-  <p class="lead">Tutoriales cortos y ejemplos para que tu sticker salga a la primera.</p>
+  <p class="lead">Mira lo nuevo de IRIS. Los tutoriales paso a paso los iremos subiendo a nuestro <a data-enlace="tiktok">TikTok</a>.</p>
   <div class="vids" id="lista-videos"></div>
 </div></section>
 
@@ -357,6 +372,7 @@ main .hero{display:flex;flex-direction:column}
   <div class="by"><span>Hecho con 💜 por JB</span><a href="#inicio">Volver arriba</a></div>
 </div></footer>
 <div id="fija"><a class="btn b1" data-enlace="canal">Canal</a><a class="btn b2" data-enlace="comunidad">Comunidad</a></div>
+<dialog id="cine" aria-label="Video"><button type="button">Cerrar</button></dialog>
 <div id="aviso" role="status"></div>
 
 <script>
@@ -364,13 +380,16 @@ main .hero{display:flex;flex-direction:column}
    AQUÍ SE CAMBIA TODO. Reemplaza lo que está entre comillas.
    ===================================================================== */
 const ENLACES = {
-  canal:     "PEGA_AQUI_EL_ENLACE_DEL_CANAL",
-  comunidad: "PEGA_AQUI_EL_ENLACE_DE_LA_COMUNIDAD",
-  tiktok:    "PEGA_AQUI_EL_ENLACE_DE_TU_TIKTOK"
+  canal:     "https://whatsapp.com/channel/0029VbDTyezDDmFNuYDry73R",
+  comunidad: "https://chat.whatsapp.com/Lk0V57ESAMx4VDkW7FAu9V",
+  tiktok:    "https://www.tiktok.com/@canaldestickerjb"
 };
 
-/* dibujo: gato, jaja, iris, ojos o radio.   fondo: "" naranja, "n" oscuro, "w" claro */
+/* Las tarjetas que todavía dicen PEGA_AQUI no se muestran: aparecen solas al poner su enlace.
+   Usa el enlace largo (tiktok.com/@usuario/video/123...) para que el video se vea dentro de la página.
+   dibujo: gato, jaja, iris, ojos o radio.   fondo: "" naranja, "n" oscuro, "w" claro, "morado" */
 const VIDEOS = [
+  { titulo: "IRIS vuelve mejorada",  texto: "Stickers más rápidos, una comunidad más ordenada y más números para enviar.", enlace: "https://www.tiktok.com/@canaldestickerjb/video/7712882903193226516", dibujo: "iris", fondo: "morado" },
   { titulo: "Pide por TikTok",       texto: "Cómo mandarle un video a IRIS por mensaje directo.", enlace: "PEGA_AQUI_VIDEO_1", dibujo: "iris",  fondo: ""  },
   { titulo: "Usa el grupo Enlaces",  texto: "Copia el enlace, pégalo y espera tu sticker.",       enlace: "PEGA_AQUI_VIDEO_2", dibujo: "gato",  fondo: "n" },
   { titulo: "Recortes sin fondo",    texto: "Qué videos quedan mejor cuando IRIS los recorta.",   enlace: "PEGA_AQUI_VIDEO_3", dibujo: "ojos",  fondo: "w" },
@@ -397,12 +416,26 @@ const CONTADOR = "stickersjb";
 
   const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
   const lista = document.getElementById("lista-videos");
-  lista.innerHTML = VIDEOS.map(v => {
-    const t = v.dibujo === "iris" ? 300 : 240;
-    return `<article class="vid"><div class="thumb ${esc(v.fondo)}"><svg viewBox="0 0 ${t} ${t}" aria-hidden="true"><use href="#s-${esc(v.dibujo)}"/></svg><i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z"/></svg></i></div>
+  const videos = VIDEOS.filter(v => listo(v.enlace));
+  /* El video se reproduce dentro de la página, salvo en el artifact de Claude, que no lo permite. */
+  const enWeb = !/claude/.test(location.hostname) && window.top === window;
+  const idDe = v => enWeb ? (v.enlace.match(/\/video\/(\d+)/) || [])[1] : "";
+  lista.classList.toggle("uno", videos.length === 1);
+  lista.innerHTML = videos.map(v => {
+    const t = v.dibujo === "iris" ? 300 : 240, e = idDe(v) ? "button" : "div";
+    return `<article class="vid"><${e} class="thumb ${esc(v.fondo)}" ${e === "button" ? `type="button" data-id="${esc(idDe(v))}" aria-label="Reproducir aquí: ${esc(v.titulo)}"` : ""}><svg viewBox="0 0 ${t} ${t}" aria-hidden="true"><use href="#s-${esc(v.dibujo)}"/></svg><i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z"/></svg></i></${e}>
     <div><h3>${esc(v.titulo)}</h3><p>${esc(v.texto)}</p><a class="ver" aria-label="Ver en TikTok: ${esc(v.titulo)}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg>Ver en TikTok</a></div></article>`;
   }).join("");
-  lista.querySelectorAll(".ver").forEach((a, i) => conectar(a, VIDEOS[i].enlace));
+  lista.querySelectorAll(".ver").forEach((a, i) => conectar(a, videos[i].enlace));
+  const cine = document.getElementById("cine");
+  lista.querySelectorAll("button.thumb").forEach(b => b.addEventListener("click", () => {
+    const f = document.createElement("iframe");
+    f.src = "https://www.tiktok.com/player/v1/" + b.dataset.id + "?rel=0&description=0";
+    f.allow = "autoplay; fullscreen; encrypted-media"; f.title = b.getAttribute("aria-label");
+    cine.querySelector("iframe")?.remove(); cine.prepend(f); cine.showModal();
+  }));
+  cine.addEventListener("close", () => cine.querySelector("iframe")?.remove());
+  cine.addEventListener("click", e => { if (e.target === cine || e.target.closest("button")) cine.close(); });
 
   /* barra fija del celular: aparece al bajar y se esconde en el pie, donde ya están los botones */
   if ("IntersectionObserver" in window) {
