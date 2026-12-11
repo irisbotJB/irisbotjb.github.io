@@ -17,7 +17,8 @@
 <meta property="og:image:alt" content="IRIS, el bot de stickers, junto al nombre del canal">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#171011">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F04E23'/%3E%3Crect x='7' y='12' width='50' height='42' rx='17' fill='%23fff'/%3E%3Crect x='13' y='19' width='38' height='28' rx='12' fill='%231a1238'/%3E%3Cg fill='%235fe3e0'%3E%3Cellipse cx='24' cy='32' rx='4.500' ry='6'/%3E%3Cellipse cx='40' cy='32' rx='4.500' ry='6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1024 1024%22%3E%3Crect width=%221024%22 height=%221024%22 rx=%22230%22 fill=%22%23F04E23%22/%3E%3Cpath fill=%22%23fff%22 d=%22M301 194H529A244.500 244.500 0 0 0 830 495V737A92 92 0 0 1 738 829H704A192 192 0 0 0 320 829H287A93 93 0 0 1 194 737V301A107 107 0 0 1 301 194zM591 194 830 432A184.500 184.500 0 0 1 591 194z%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;800&family=Gabarito:wght@700;800&display=swap" rel="stylesheet">
@@ -99,6 +100,8 @@ svg{display:block}
 .que{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px 64px;align-items:center}
 .que dl{margin-top:28px;display:grid;gap:24px}
 .que .row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px}
+.lt{width:52px;height:52px;flex:none;border-radius:15px;box-shadow:0 0 0 1px #4a3d80}.btn .lt{width:36px;height:36px;border-radius:10px}
+.autor{display:none}.uno .autor{display:flex;align-items:center;gap:12px;font-weight:800}.autor .lt{width:44px;height:44px;border-radius:13px}
 .dot{width:52px;height:52px;border-radius:16px;background:#fff;color:var(--or2);display:grid;place-items:center}
 dt{font-family:var(--disp);font-weight:800;font-size:23px;line-height:1.15;margin-bottom:4px}
 dd{color:var(--soft)}
@@ -204,7 +207,8 @@ main .hero{display:flex;flex-direction:column}
 
 <!-- ============ DIBUJOS DE LOS STICKERS (no hace falta tocar) ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<g id="marca"><rect width="64" height="64" rx="16" fill="#F04E23"/><path d="M32 18v-6" stroke="#1a1238" stroke-width="3"/><circle cx="32" cy="10" r="4" fill="#b79bff" stroke="#1a1238" stroke-width="2.500"/><rect x="9" y="17" width="46" height="37" rx="15" fill="#fff" stroke="#1a1238" stroke-width="3"/><rect x="15" y="24" width="34" height="23" rx="10" fill="#1a1238"/><g class="ojo" fill="#5fe3e0"><ellipse cx="25" cy="33.500" rx="3.300" ry="4.500"/><ellipse cx="39" cy="33.500" rx="3.300" ry="4.500"/></g><path d="M28.500 41q3.500 2.800 7 0" fill="none" stroke="#5fe3e0" stroke-width="2.200" stroke-linecap="round"/></g>
+<g id="marca"><g transform="scale(.0625)"><rect width="1024" height="1024" rx="230" fill="#F04E23"/><path fill="#fff" d="M301 194H529A244.500 244.500 0 0 0 830 495V737A92 92 0 0 1 738 829H704A192 192 0 0 0 320 829H287A93 93 0 0 1 194 737V301A107 107 0 0 1 301 194zM591 194 830 432A184.500 184.500 0 0 1 591 194z"/></g></g>
+<g id="marca-tt"><g transform="scale(.05926)"><rect width="1080" height="1080" rx="242" fill="#1a1530"/><path fill="#F04E23" transform="translate(540 540) scale(1.2) translate(-540 -540)" d="M353 260H579A192 192 0 0 0 820 501V740A80 80 0 0 1 740 820H709A169 169 0 0 0 371 820H341A81 81 0 0 1 260 739V353A93 93 0 0 1 353 260zM610 260 820 470A163 163 0 0 1 610 260z"/></g></g>
 <g id="k-iris"><path d="M150 66V34"/><circle cx="150" cy="26" r="14"/><rect x="52" y="60" width="196" height="154" rx="60"/><ellipse cx="50" cy="138" rx="21" ry="27"/><ellipse cx="250" cy="138" rx="21" ry="27"/><rect x="98" y="202" width="104" height="82" rx="32"/><path d="M106 232Q70 238 62 262"/><path d="M194 234Q244 232 254 200"/><circle cx="60" cy="266" r="15"/><circle cx="256" cy="196" r="15"/></g>
 <symbol id="s-iris" viewBox="0 0 300 300" overflow="visible">
 <use href="#k-iris" class="sh" transform="translate(7 10)"/><use href="#k-iris" class="cut"/>
@@ -258,10 +262,9 @@ main .hero{display:flex;flex-direction:column}
 <g><circle cx="64" cy="146" r="33" fill="#fff"/><g class="bom"><circle cx="64" cy="146" r="25" fill="#F04E23"/><circle cx="64" cy="146" r="10" fill="#1b0c07"/></g><circle cx="176" cy="146" r="33" fill="#fff"/><g class="bom"><circle cx="176" cy="146" r="25" fill="#F04E23"/><circle cx="176" cy="146" r="10" fill="#1b0c07"/></g><circle cx="71" cy="139" r="5" fill="#fff"/><circle cx="183" cy="139" r="5" fill="#fff"/></g>
 <path d="M107 160q13 13 26 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><g fill="#ffb59e"><rect x="100" y="98" width="10" height="10" rx="3"/><rect x="115" y="98" width="10" height="10" rx="3"/><rect x="130" y="98" width="10" height="10" rx="3"/></g>
 </symbol>
-<g id="i-canal"><path d="M4 10v5h4l9 5V5L8 10z"/><path d="M21 9.500q2 3 0 6M9 15l1.500 6"/></g>
+<g id="i-canal" fill="currentColor" stroke="none"><path transform="translate(-4.100 -4.100) scale(.031447)" d="M301 194H529A244.500 244.500 0 0 0 830 495V737A92 92 0 0 1 738 829H704A192 192 0 0 0 320 829H287A93 93 0 0 1 194 737V301A107 107 0 0 1 301 194zM591 194 830 432A184.500 184.500 0 0 1 591 194z"/></g>
 <g id="i-gente"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20q0-6 6.500-6t6.500 6"/><path d="M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.300q4 1 4 5.700"/></g>
 <g id="i-bot"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 8V4M9 13v2M15 13v2M1.500 13v3M22.500 13v3"/></g>
-<g id="i-nota"><path d="M14 3v12.500a4.200 4.200 0 1 1-4.200-4.200"/><path d="M14 3q.6 5 6 5.500"/></g>
 <g id="i-link"><path d="M10 14a4.500 4.500 0 0 0 6.400 0l3.300-3.300a4.500 4.500 0 0 0-6.400-6.400L12 5.600"/><path d="M14 10a4.500 4.500 0 0 0-6.400 0l-3.300 3.300a4.500 4.500 0 0 0 6.400 6.400l1.300-1.300"/></g>
 <g id="i-corte"><circle cx="6" cy="6.500" r="3"/><circle cx="6" cy="17.500" r="3"/><path d="M8.500 8.200 21 17M8.500 15.800 21 7"/></g>
 <g id="i-son"><path d="M4 9.500v5h3.500L13 19V5L7.500 9.500z"/><path d="M16.500 9q2 3 0 6M19.500 6.500q4 5.500 0 11"/></g>
@@ -318,7 +321,7 @@ main .hero{display:flex;flex-direction:column}
   <h2>Cómo pedir tu sticker</h2>
   <p class="lead">Elige el camino que te quede más fácil. IRIS hace el resto.</p>
   <div class="ways">
-    <article class="way"><header><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-nota"/></svg></span><h3>Por TikTok</h3></header>
+    <article class="way"><header><svg class="lt" viewBox="0 0 64 64" aria-hidden="true"><use href="#marca-tt"/></svg><h3>Por TikTok</h3></header>
       <ol><li>Busca el video o el sticker que quieres.</li><li>Mándaselo a IRIS por mensaje directo.</li><li>IRIS lo publica en el canal.</li></ol></article>
     <article class="way"><header><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></span><h3>Por la comunidad</h3></header>
       <ol><li>Pega el enlace de TikTok en el grupo Enlaces, o sube el video al grupo Videos.</li><li>IRIS lo pone en la fila y lo convierte.</li><li>IRIS te devuelve el sticker en General.</li></ol></article>
@@ -367,7 +370,7 @@ main .hero{display:flex;flex-direction:column}
   <div class="btns">
     <a class="btn b3" data-enlace="canal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-canal"/></svg>Unirme al canal</a>
     <a class="btn b2" data-enlace="comunidad"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gente"/></svg>Unirme a la comunidad</a>
-    <a class="btn b3" data-enlace="tiktok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-nota"/></svg>Seguir en TikTok</a>
+    <a class="btn b3" data-enlace="tiktok"><svg class="lt" viewBox="0 0 64 64" aria-hidden="true"><use href="#marca-tt"/></svg>Seguir en TikTok</a>
   </div>
   <div class="by"><span>Hecho con 💜 por JB</span><a href="#inicio">Volver arriba</a></div>
 </div></footer>
@@ -424,7 +427,7 @@ const CONTADOR = "stickersjb";
   lista.innerHTML = videos.map(v => {
     const t = v.dibujo === "iris" ? 300 : 240, e = idDe(v) ? "button" : "div";
     return `<article class="vid"><${e} class="thumb ${esc(v.fondo)}" ${e === "button" ? `type="button" data-id="${esc(idDe(v))}" aria-label="Reproducir aquí: ${esc(v.titulo)}"` : ""}><svg viewBox="0 0 ${t} ${t}" aria-hidden="true"><use href="#s-${esc(v.dibujo)}"/></svg><i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z"/></svg></i></${e}>
-    <div><h3>${esc(v.titulo)}</h3><p>${esc(v.texto)}</p><a class="ver" aria-label="Ver en TikTok: ${esc(v.titulo)}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg>Ver en TikTok</a></div></article>`;
+    <div><span class="autor"><svg class="lt" viewBox="0 0 64 64" aria-hidden="true"><use href="#marca-tt"/></svg>@canaldestickerjb</span><h3>${esc(v.titulo)}</h3><p>${esc(v.texto)}</p><a class="ver" aria-label="Ver en TikTok: ${esc(v.titulo)}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg>Ver en TikTok</a></div></article>`;
   }).join("");
   lista.querySelectorAll(".ver").forEach((a, i) => conectar(a, videos[i].enlace));
   const cine = document.getElementById("cine");
