@@ -172,8 +172,16 @@ details p{color:var(--soft);padding:0 34px 20px 2px;max-width:66ch}
 /* pie */
 .foot .btns{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px}
 .foot .by{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;margin-top:34px;font-weight:600}
-#vistas{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:16px;color:var(--soft);font-weight:600;font-size:16px}
-#vistas .ic{color:var(--or);width:22px;height:22px}
+.pie-hoja{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;max-width:1180px;margin:12px auto 0}
+.pie-hoja .hint{margin:0}
+#vistas{position:relative;border:0}
+#vistas summary{position:relative;display:inline-flex;gap:7px;min-height:34px;padding:5px 13px 5px 10px;border-radius:99px;background:var(--on);color:#fff;font-size:15px;font-weight:800;white-space:nowrap}
+#vistas summary::before{content:"";position:absolute;inset:-6px 0}
+#vistas summary::after{display:none}
+#vistas summary .ic{width:19px;height:19px;color:#ffb59e}
+#vistas div{position:absolute;right:0;bottom:calc(100% + 10px);z-index:4;width:230px;padding:14px 16px;border-radius:16px;background:var(--on);color:#fff;font-size:15px;line-height:1.35}
+#vistas div span{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+#vistas div small{display:block;margin-top:6px;font-size:13px;color:var(--soft)}
 #vistas[hidden]{display:none}
 #fija{display:none}
 /* salida de TikTok hacia WhatsApp */
@@ -205,12 +213,12 @@ details p{color:var(--soft);padding:0 34px 20px 2px;max-width:66ch}
 .logo span,.mini{display:none}.bar .in{gap:8px}.bar nav{margin:0 -18px 0 0}.bar nav a{padding-inline:9px}
 .hero,.top{display:contents}
 main .hero{display:flex;flex-direction:column}
-.hero h1{order:1;margin:24px 0 10px}.tag{order:2;margin-bottom:18px}.sheet{order:3}.hero .cta{display:contents}.hero .btns{order:4;margin-top:20px}#vistas{order:5}
+.hero h1{order:1;margin:24px 0 10px}.tag{order:2;margin-bottom:18px}.sheet{order:3}.hero .cta{display:contents}.hero .btns{order:4;margin-top:20px}
 .hero h1{font-size:clamp(36px,11vw,46px)}
 .pegs{grid-template-columns:1fr 1.75fr 1fr;grid-template-areas:"a i c" "b i d";gap:14px 16px;max-width:430px}
 .st:nth-child(1){grid-area:a}.st:nth-child(2){grid-area:b}.st:nth-child(3){grid-area:i}.st:nth-child(4){grid-area:c}.st:nth-child(5){grid-area:d}
 .st{--y:0px!important}
-.sheet{padding-block:20px 14px}.hint{font-size:15px;margin-top:10px}
+.sheet{padding-block:20px 14px}.hint{font-size:15px}.pie-hoja{justify-content:space-between;margin-top:8px}#vistas{margin-left:auto}.hint .ic{width:20px;height:20px}
 .ways,.vids,.rules{grid-template-columns:minmax(0,1fr)}
 .rules{gap:20px}.rules>div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center}.rules .e{width:64px;height:64px;font-size:32px;margin:0}
 .way{padding:20px}
@@ -308,7 +316,6 @@ main .hero{display:flex;flex-direction:column}
         <a class="btn b1" data-enlace="canal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-canal"/></svg>Unirme al canal</a>
         <a class="btn b2" data-enlace="comunidad"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gente"/></svg>Unirme a la comunidad</a>
       </div>
-      <p id="vistas" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ojo"/></svg><span></span></p>
     </div>
   </div>
   <div class="sheet">
@@ -319,7 +326,13 @@ main .hero{display:flex;flex-direction:column}
       <button class="st" type="button" style="--r:-5deg;--y:-8px" data-son="ojos" aria-label="Sticker de ojos de anime. Tocar para escucharlo"><svg viewBox="0 0 240 240"><use href="#s-ojos"/></svg></button>
       <button class="st" type="button" style="--r:8deg;--y:16px" data-son="radio" aria-label="Sticker de una grabadora. Tocar para escucharlo"><svg viewBox="0 0 240 240"><use href="#s-radio"/></svg></button>
     </div>
-    <p class="hint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-son"/></svg><span>Toca un sticker y escúchalo</span></p>
+    <div class="pie-hoja">
+      <p class="hint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-son"/></svg><span>Toca y escucha</span></p>
+      <details id="vistas" hidden>
+        <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ojo"/></svg><b data-v="total"></b></summary>
+        <div><span>Últimos 7 días <b data-v="semana"></b></span><span>Último mes <b data-v="mes"></b></span><span>Desde el inicio <b data-v="todo"></b></span><small>Se actualiza cada pocas horas.</small></div>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -551,12 +564,16 @@ const CONTADOR = "stickersjb";
     const s = document.createElement("script");
     s.async = true; s.dataset.goatcounter = base + "/count"; s.src = "https://gc.zgo.at/count.js";
     document.body.append(s);
-    fetch(base + "/counter/TOTAL.json").then(r => r.ok ? r.json() : Promise.reject()).then(d => {
-      const n = Number(String(d.count).replace(/\D/g, ""));
-      if (!n) return;
-      const v = document.getElementById("vistas");
-      v.lastElementChild.textContent = n.toLocaleString("es-CO") + (n === 1 ? " visita" : " visitas");
+    /* "desde" es anterior a la primera visita, así que cuenta todo. Quien mira ya es una visita: el mínimo es 1. */
+    const pedir = desde => fetch(base + "/counter/TOTAL.json?start=" + desde).then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => Math.max(1, Number(String(d.count).replace(/\D/g, "")) || 0));
+    Promise.all([pedir("2026-12-01"), pedir("week"), pedir("month")]).then(([todo, semana, mes]) => {
+      const v = document.getElementById("vistas"), num = n => n.toLocaleString("es-CO");
+      const total = Math.max(todo, semana, mes);
+      const datos = { total: num(total) + (total === 1 ? " visita" : " visitas"), todo: num(total), mes: num(mes), semana: num(semana) };
+      v.querySelectorAll("[data-v]").forEach(e => { e.textContent = datos[e.dataset.v]; });
       v.hidden = false;
+      document.addEventListener("click", e => { if (!v.contains(e.target)) v.open = false; });
     }).catch(() => {});
   }
 }
