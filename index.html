@@ -143,6 +143,8 @@ dd{color:var(--soft)}
 .thumb.n{background:#4a3431}.thumb.w{background:#ffd3c4}.thumb.morado{background:#4c2a9e}
 button.thumb{appearance:none;border:0;cursor:pointer;width:100%;color:inherit;font:inherit}
 .uno{grid-template-columns:minmax(0,1fr)!important}
+@media(min-width:701px){.dos{grid-template-columns:repeat(2,minmax(0,1fr))}.dos .vid{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.dos .thumb{min-height:270px;padding:16px}.dos .vid>div:last-child{padding:22px;gap:10px}.dos .vid p{font-size:16px}}
+@media(min-width:1021px){.dos .vid h3{font-size:25px}}
 .uno .vid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.uno .thumb{min-height:340px}.uno .thumb>svg{width:min(250px,72%)}
 .uno .thumb i{width:60px;height:60px;left:18px;bottom:18px}.uno .thumb i svg{width:22px;height:22px;margin-left:4px}
 .uno .vid>div:last-child{padding:clamp(20px,4vw,48px);justify-content:center;gap:12px}.uno .vid h3{font-size:clamp(27px,3.4vw,38px)}.uno .vid p{font-size:17px;line-height:1.55;max-width:44ch}.uno .ver{margin-top:10px;min-height:52px;padding:10px 20px;font-size:18px}
@@ -356,7 +358,7 @@ main .hero{display:flex;flex-direction:column}
   <p class="lead">Elige el camino que te quede más fácil. IRIS hace el resto.</p>
   <div class="ways">
     <article class="way"><header><svg class="lt" viewBox="0 0 64 64" aria-hidden="true"><use href="#marca-tt"/></svg><h3>Por TikTok</h3></header>
-      <ol><li>Busca el video o el sticker que quieres.</li><li>Mándaselo a IRIS por mensaje directo.</li><li>IRIS lo publica en el canal.</li></ol></article>
+      <ol><li>Toca Compartir en el video o el sticker que te gustó.</li><li>Busca @canaldestickerjb y toca Enviar. Le llega a IRIS por mensaje directo.</li><li>IRIS lo convierte y lo publica en el canal.</li></ol></article>
     <article class="way"><header><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg></span><h3>Por la comunidad</h3></header>
       <ol><li>Pega el enlace de TikTok en el grupo Enlaces, o sube el video al grupo Videos.</li><li>IRIS lo pone en la fila y lo convierte.</li><li>IRIS te devuelve el sticker en General.</li></ol></article>
     <article class="way"><header><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-corte"/></svg></span><h3>Grupo Recortes</h3></header>
@@ -378,7 +380,7 @@ main .hero{display:flex;flex-direction:column}
 
 <section class="band" id="videos"><div class="in">
   <h2>Videos de referencia</h2>
-  <p class="lead">Mira lo nuevo de IRIS. Los tutoriales paso a paso los iremos subiendo a nuestro <a data-enlace="tiktok">TikTok</a>.</p>
+  <p class="lead">Aprende a pedir tu sticker y mira lo nuevo de IRIS. Subimos más en nuestro <a data-enlace="tiktok">TikTok</a>.</p>
   <div class="vids" id="lista-videos"></div>
 </div></section>
 
@@ -433,8 +435,8 @@ const ENLACES = {
    Usa el enlace largo (tiktok.com/@usuario/video/123...) para que el video se vea dentro de la página.
    dibujo: gato, jaja, iris, ojos o radio.   fondo: "" naranja, "n" oscuro, "w" claro, "morado" */
 const VIDEOS = [
+  { titulo: "Convierte cualquier TikTok en sticker", texto: "Toca Compartir, búscanos y envíalo. IRIS hace el resto, sin salir de TikTok.", enlace: "https://www.tiktok.com/@canaldestickerjb/video/7717906947659418881", dibujo: "gato", fondo: "" },
   { titulo: "IRIS vuelve mejorada",  texto: "Stickers más rápidos, una comunidad más ordenada y más números para enviar.", enlace: "https://www.tiktok.com/@canaldestickerjb/video/7712882903193226516", dibujo: "iris", fondo: "morado" },
-  { titulo: "Pide por TikTok",       texto: "Cómo mandarle un video a IRIS por mensaje directo.", enlace: "PEGA_AQUI_VIDEO_1", dibujo: "iris",  fondo: ""  },
   { titulo: "Usa el grupo Enlaces",  texto: "Copia el enlace, pégalo y espera tu sticker.",       enlace: "PEGA_AQUI_VIDEO_2", dibujo: "gato",  fondo: "n" },
   { titulo: "Recortes sin fondo",    texto: "Qué videos quedan mejor cuando IRIS los recorta.",   enlace: "PEGA_AQUI_VIDEO_3", dibujo: "ojos",  fondo: "w" },
   { titulo: "Stickers con audio",    texto: "Cómo escucharlos y qué revisar si no suenan.",       enlace: "PEGA_AQUI_VIDEO_4", dibujo: "radio", fondo: "w" },
@@ -503,6 +505,7 @@ const CONTADOR = "stickersjb";
   const enWeb = !/claude/.test(location.hostname) && window.top === window;
   const idDe = v => enWeb ? (v.enlace.match(/\/video\/(\d+)/) || [])[1] : "";
   lista.classList.toggle("uno", videos.length === 1);
+  lista.classList.toggle("dos", videos.length === 2 || videos.length === 4);
   lista.innerHTML = videos.map(v => {
     const t = v.dibujo === "iris" ? 300 : 240, e = idDe(v) ? "button" : "div";
     return `<article class="vid"><${e} class="thumb ${esc(v.fondo)}" ${e === "button" ? `type="button" data-id="${esc(idDe(v))}" aria-label="Reproducir aquí: ${esc(v.titulo)}"` : ""}><svg viewBox="0 0 ${t} ${t}" aria-hidden="true"><use href="#s-${esc(v.dibujo)}"/></svg><i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z"/></svg></i></${e}>
