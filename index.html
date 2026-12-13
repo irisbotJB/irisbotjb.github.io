@@ -196,6 +196,27 @@ details p{color:var(--soft);padding:0 34px 20px 2px;max-width:66ch}
 #vistas div small{display:block;margin-top:6px;font-size:13px;color:var(--soft)}
 #vistas[hidden]{display:none}
 #fija{display:none}
+/* qué es cada cosa, antes de entrar a WhatsApp */
+#explica{width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;margin:auto;padding:0;border:0;border-radius:26px;background:#fff;color:var(--on)}
+#explica::backdrop{background:rgba(12,7,7,.8)}
+#explica[open]{animation:entra .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes entra{0%{transform:translateY(40px);opacity:0}}
+#explica .tira{position:relative;display:flex;justify-content:center;align-items:center;gap:14px;height:140px;padding-right:44px;background:var(--or) radial-gradient(circle,var(--or2) 2.2px,transparent 2.7px) 0 0/18px 18px}
+#explica .tira svg{width:80px;height:80px;overflow:visible;rotate:-7deg}
+#explica .tira svg:nth-child(2){width:112px;height:112px;rotate:0deg}
+#explica .tira svg:nth-child(3){rotate:8deg}
+#explica .cerrar{position:absolute;right:10px;top:10px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--on);color:#fff;display:grid;place-items:center;cursor:pointer}
+#explica .cerrar svg{width:20px;height:20px;rotate:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+#explica .txt{padding:20px 20px 12px}
+#explica h2{font-size:29px}
+#explica p{margin-top:8px;font-size:17px;line-height:1.45}
+#explica ul{list-style:none;margin:16px 0 18px;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+#explica li{display:grid;justify-items:center;align-content:start;gap:6px;padding:13px 6px;border-radius:16px;background:#f9e6df;font-weight:800;font-size:15px;line-height:1.2;text-align:center}
+#explica li .ic{color:#c4350f}
+#explica .otro{display:block;width:100%;min-height:48px;margin-top:4px;border:0;background:none;color:var(--on);font:600 16px Figtree,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#explica button:focus-visible,#explica a:focus-visible{outline-color:var(--on)}
+@media(max-width:700px){#explica{margin:auto auto 12px}}
+@media(max-height:560px){#explica .tira{height:96px}#explica .tira svg{width:62px;height:62px}#explica .tira svg:nth-child(2){width:80px;height:80px}#explica .cerrar svg{width:20px!important;height:20px!important}}
 /* salida de TikTok hacia WhatsApp */
 #en-tiktok{background:#fff;color:var(--on);font-weight:600;font-size:15px;line-height:1.35;padding:11px max(5vw,18px)}
 #en-tiktok[hidden]{display:none}
@@ -240,7 +261,7 @@ main .hero{display:flex;flex-direction:column}
 #fija .btn{min-height:50px;font-size:18.7px;padding:8px 10px;border-radius:15px}
 #aviso{bottom:88px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.st,.st.on svg,.st.nuevo svg,.ojo,.mira,.bom,#salida .sube svg{animation:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.st,.st.on svg,.st.nuevo svg,.ojo,.mira,.bom,#salida .sube svg,#explica[open]{animation:none}}
 </style>
 </head>
 <body>
@@ -378,6 +399,9 @@ main .hero{display:flex;flex-direction:column}
 <g id="i-link"><path d="M10 14a4.500 4.500 0 0 0 6.400 0l3.300-3.300a4.500 4.500 0 0 0-6.400-6.400L12 5.600"/><path d="M14 10a4.500 4.500 0 0 0-6.400 0l-3.300 3.300a4.500 4.500 0 0 0 6.400 6.400l1.300-1.300"/></g>
 <g id="i-corte"><circle cx="6" cy="6.500" r="3"/><circle cx="6" cy="17.500" r="3"/><path d="M8.500 8.200 21 17M8.500 15.800 21 7"/></g>
 <g id="i-son"><path d="M4 9.500v5h3.500L13 19V5L7.500 9.500z"/><path d="M16.500 9q2 3 0 6M19.500 6.500q4 5.500 0 11"/></g>
+<g id="i-video"><rect x="2.500" y="5.500" width="13" height="13" rx="3"/><path d="M15.500 10.500 21.500 7v10l-6-3.500"/></g>
+<g id="i-foto"><rect x="3" y="4" width="18" height="16" rx="3.500"/><circle cx="8.500" cy="9.500" r="1.600"/><path d="m4 17.500 5-4.500 3.500 3 3.500-4 4.500 4.500"/></g>
+<g id="i-estrella"><path d="m12 3 2.750 5.700 6.250.850-4.550 4.350 1.100 6.200L12 17.100 6.450 20.100l1.100-6.200L3 9.550l6.250-.850z"/></g>
 <g id="i-ojo"><path d="M2 12q4-7 10-7t10 7q-4 7-10 7T2 12z"/><circle cx="12" cy="12" r="3"/></g>
 </defs></svg>
 
@@ -422,8 +446,8 @@ main .hero{display:flex;flex-direction:column}
   <div>
     <h2>Un canal, una comunidad y un bot que no descansa</h2>
     <dl>
-      <div class="row"><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-canal"/></svg></span><div><dt>Canal</dt><dd>Aquí se publican los stickers. Entras, tocas el que te guste y lo guardas.</dd></div></div>
-      <div class="row"><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gente"/></svg></span><div><dt>Comunidad</dt><dd>Son los grupos de WhatsApp para pedir tus propios stickers: Enlaces, Videos, Recortes y General.</dd></div></div>
+      <div class="row"><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-canal"/></svg></span><div><dt>Canal</dt><dd>Aquí ves todos los stickers compartidos. Tocas tu favorito y lo guardas.</dd></div></div>
+      <div class="row"><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gente"/></svg></span><div><dt>Comunidad</dt><dd>Aquí haces tus propios stickers con videos, fotos y enlaces. Son varios grupos de WhatsApp: Enlaces, Videos, Recortes y General.</dd></div></div>
       <div class="row"><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bot"/></svg></span><div><dt>IRIS 🤖</dt><dd>El bot que los hace solo. Recibe tu video o tu enlace de TikTok y lo convierte en sticker.</dd></div></div>
     </dl>
   </div>
@@ -473,7 +497,7 @@ main .hero{display:flex;flex-direction:column}
     <details><summary>¿Cómo guardo un sticker?</summary><p>Toca el sticker en el chat o en el canal y elige la opción de agregarlo a favoritos. Después lo encuentras en tus stickers, en la pestaña de la estrella.</p></details>
     <details><summary>¿Cuántos stickers puedo pedir?</summary><p>Hay un máximo por hora para que alcance para todos. Si nos sigues en TikTok puedes enviar más.</p></details>
     <details><summary>¿Es gratis?</summary><p>Sí. El canal, la comunidad y los stickers son gratis.</p></details>
-    <details><summary>¿Cuál es la diferencia entre el canal y la comunidad?</summary><p>En el canal ves y guardas los stickers que se publican. En la comunidad pides los tuyos.</p></details>
+    <details><summary>¿Cuál es la diferencia entre el canal y la comunidad?</summary><p>En el canal ves todos los stickers compartidos y guardas tu favorito. En la comunidad haces los tuyos con videos, fotos y enlaces.</p></details>
     <details><summary>¿Qué video funciona mejor?</summary><p>Uno corto, donde se vea claro el gesto o el momento que quieres. Para Recortes, elige uno con una sola persona o personaje moviéndose.</p></details>
     <details><summary>¿Los demás pueden ver mi número?</summary><p>En el canal, los otros seguidores no ven tu número. En los grupos de la comunidad sí pueden verlo los participantes, como en cualquier grupo de WhatsApp.</p></details>
     <details><summary>¿Tengo que instalar algo?</summary><p>No. Solo necesitas WhatsApp, y TikTok si quieres mandarle videos a IRIS por mensaje directo.</p></details>
@@ -491,6 +515,10 @@ main .hero{display:flex;flex-direction:column}
   <div class="by"><span>Hecho con 💜 por JB</span><a href="#inicio">Volver arriba</a></div>
 </div></footer>
 <div id="fija"><a class="btn b1" data-enlace="canal">Canal</a><a class="btn b2" data-enlace="comunidad">Comunidad</a></div>
+<dialog id="explica" aria-labelledby="explica-t">
+  <div class="tira"><svg aria-hidden="true"><use/></svg><svg aria-hidden="true"><use/></svg><svg aria-hidden="true"><use/></svg><button class="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button></div>
+  <div class="txt"><h2 id="explica-t"></h2><p></p><ul></ul><a class="btn b1" id="explica-ir"></a><button class="otro" type="button"></button></div>
+</dialog>
 <dialog id="salida" aria-labelledby="salida-t">
   <div class="sube" aria-hidden="true"><svg viewBox="0 0 56 56"><path d="M14 50Q42 46 42 10M30 21 42 8l11 13"/></svg></div>
   <h2 id="salida-t">Falta un paso para llegar a WhatsApp</h2>
@@ -526,6 +554,27 @@ const VIDEOS = [
   { titulo: "Ideas para tu sticker", texto: "Ejemplos de memes y reacciones que quedan bien.",    enlace: "PEGA_AQUI_VIDEO_6", dibujo: "gato",  fondo: "n" }
 ];
 
+/* Lo que se explica al tocar los botones del canal y de la comunidad, antes de abrir WhatsApp.
+   dibujos: tres stickers de la página.   cosas: [icono, texto] */
+const EXPLICA = {
+  comunidad: {
+    titulo: "En la comunidad haces tus stickers",
+    texto: "Son nuestros grupos de WhatsApp. Mandas lo que quieras convertir e IRIS te lo devuelve hecho sticker.",
+    cosas: [["video", "Con videos"], ["foto", "Con fotos"], ["link", "Con enlaces"]],
+    dibujos: ["perro", "iris", "jaja"],
+    boton: "Entrar a la comunidad",
+    otro: "Ver para qué es el canal"
+  },
+  canal: {
+    titulo: "En el canal ves todos los stickers",
+    texto: "Aquí llegan todos los stickers compartidos. Mira los que quieras y guarda tu favorito.",
+    cosas: [["ojo", "Ver todos los stickers"], ["estrella", "Guardar tu favorito"]],
+    dibujos: ["rana", "gato", "corazon"],
+    boton: "Entrar al canal",
+    otro: "Ver para qué es la comunidad"
+  }
+};
+
 /* Contador: escribe tu código de GoatCounter (solo el nombre, por ejemplo "stickersjb").
    Vacío = no se muestra. Funciona en GitHub Pages o Netlify, NO dentro del artifact de Claude. */
 const CONTADOR = "stickersjb";
@@ -545,6 +594,7 @@ const CONTADOR = "stickersjb";
   /* TikTok bloquea WhatsApp dentro de su navegador. Si la página se abre ahí, se guía a la persona
      para salir al navegador del celular; al llegar con #ir-canal o #ir-comunidad entra directo. */
   const enTikTok = /musical_ly|bytedancewebview|bytelocale|trill_|tiktok|aweme|ttwebview/i.test(navigator.userAgent);
+  let salir = null;
   const destino = (location.hash.match(/^#ir-(canal|comunidad)$/) || [])[1];
   if (enTikTok) {
     const android = /android/i.test(navigator.userAgent);
@@ -560,7 +610,7 @@ const CONTADOR = "stickersjb";
       history.replaceState(null, "", "#ir-" + k);
       if (!salida.open) salida.showModal();
     };
-    document.querySelectorAll('[data-enlace="canal"],[data-enlace="comunidad"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); mostrar(a.dataset.enlace); }));
+    salir = mostrar;
     abrir.addEventListener("click", () => setTimeout(() => { if (!document.hidden) estado.textContent = "TikTok no dejó abrirlo. Usa los ••• de arriba."; }, 1500));
     document.getElementById("salida-copiar").addEventListener("click", async () => {
       let ok = false;
@@ -581,6 +631,35 @@ const CONTADOR = "stickersjb";
   }
 
   const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+
+  /* Primero se explica qué es cada cosa; el botón de la ventana es el que abre WhatsApp. */
+  const explica = document.getElementById("explica"), ir = document.getElementById("explica-ir"), otro = explica.querySelector(".otro");
+  let cual = "";
+  const explicar = k => {
+    const x = EXPLICA[cual = k];
+    explica.querySelectorAll(".tira>svg").forEach((v, i) => {
+      const t = x.dibujos[i] === "iris" ? 300 : 240;
+      v.setAttribute("viewBox", `0 0 ${t} ${t}`);
+      v.firstElementChild.setAttribute("href", "#s-" + x.dibujos[i]);
+    });
+    explica.querySelector("h2").textContent = x.titulo;
+    explica.querySelector("p").textContent = x.texto;
+    explica.querySelector("ul").innerHTML = x.cosas.map(c => `<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${esc(c[0])}"/></svg>${esc(c[1])}</li>`).join("");
+    ir.textContent = x.boton;
+    ir.href = ENLACES[k]; ir.target = "_blank"; ir.rel = "noopener";
+    otro.textContent = x.otro;
+    if (!explica.open) explica.showModal();
+    explica.scrollTop = 0;
+  };
+  document.querySelectorAll('[data-enlace="canal"],[data-enlace="comunidad"]').forEach(a => {
+    if (!listo(ENLACES[a.dataset.enlace])) return;
+    a.setAttribute("aria-haspopup", "dialog");
+    a.addEventListener("click", e => { e.preventDefault(); explicar(a.dataset.enlace); });
+  });
+  otro.addEventListener("click", () => { explicar(cual === "canal" ? "comunidad" : "canal"); ir.focus({ preventScroll: true }); });
+  ir.addEventListener("click", e => { if (salir) e.preventDefault(); explica.close(); if (salir) salir(cual); });
+  explica.addEventListener("click", e => { if (e.target === explica || e.target.closest(".cerrar")) explica.close(); });
+
   const lista = document.getElementById("lista-videos");
   const videos = VIDEOS.filter(v => listo(v.enlace));
   /* El video se reproduce dentro de la página, salvo en el artifact de Claude, que no lo permite. */
