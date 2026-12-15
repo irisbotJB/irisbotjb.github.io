@@ -113,6 +113,7 @@ svg{display:block}
 .dot{width:52px;height:52px;border-radius:16px;background:#fff;color:var(--or2);display:grid;place-items:center}
 dt{font-family:var(--disp);font-weight:800;font-size:23px;line-height:1.15;margin-bottom:4px}
 dd{color:var(--soft)}
+dd a{color:#fff;font-weight:800;text-underline-offset:3px}
 .chats{display:grid;gap:16px}
 .chat{background:var(--up);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .chat>b{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:800}
@@ -196,6 +197,31 @@ details p{color:var(--soft);padding:0 34px 20px 2px;max-width:66ch}
 #vistas div small{display:block;margin-top:6px;font-size:13px;color:var(--soft)}
 #vistas[hidden]{display:none}
 #fija{display:none}
+/* videos sin marca de agua */
+.sm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:start;margin-top:32px}
+.sm h3{font-size:22px}
+.sm-pasos{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.sm-pasos li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;color:var(--soft)}
+.sm-pasos b{color:#fff}
+.sm-pasos .dot{font-size:26px;line-height:1}
+.reac{margin-top:24px;padding:16px;border:1px solid var(--line);border-radius:20px;background:var(--up)}
+.reac h3{font-size:17px;font-family:Figtree,system-ui,sans-serif;letter-spacing:0}
+.reac ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.reac li{padding:6px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-size:15px;font-weight:600;white-space:nowrap}
+.sm-der{display:grid;gap:14px}
+.destacado{padding:22px;border-radius:24px;background:var(--or) radial-gradient(circle,var(--or2) 2.2px,transparent 2.7px) 0 0/18px 18px;color:var(--on)}
+.destacado small{display:inline-block;padding:4px 11px;border-radius:99px;background:var(--on);color:#fff;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.destacado h3{font-size:clamp(24px,3vw,29px);margin-top:12px}
+.destacado p{font-weight:600;margin:6px 0 16px}
+.grupos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grupo{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--line);border-radius:22px;background:var(--up)}
+.grupo p{color:var(--soft);font-size:16px;line-height:1.45;margin-bottom:10px}
+.grupo .btn,.destacado .btn{margin-top:auto;min-height:52px;font-size:18px;padding:10px 16px}
+.nota{margin-top:28px;padding:14px 18px;border-radius:16px;background:#2d1715;border:1px solid #6e2a19;font-weight:600}
+.dona{margin-top:16px;text-align:center;font-weight:600;color:var(--soft)}
+.dona b{color:#fff}
+@media(max-width:820px){.sm{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.grupos{grid-template-columns:minmax(0,1fr)}}
 /* qué es cada cosa, antes de entrar a WhatsApp */
 #explica{width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;margin:auto;padding:0;border:0;border-radius:26px;background:#fff;color:var(--on)}
 #explica::backdrop{background:rgba(12,7,7,.8)}
@@ -408,7 +434,7 @@ main .hero{display:flex;flex-direction:column}
 <p id="en-tiktok" hidden>Estás dentro de TikTok. Para entrar a WhatsApp toca <b>•••</b> arriba y elige <b>Abrir en el navegador</b>.</p>
 <div class="bar"><div class="in">
   <a class="logo" href="#inicio" aria-label="Canal De Sticker Tiktok JB, ir al inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#marca"/></svg><span>Sticker Tiktok JB</span></a>
-  <nav aria-label="Secciones"><a href="#que-es">Qué es</a><a href="#pedir">Pedir</a><a href="#reglas">Reglas</a><a href="#videos">Videos</a><a href="#preguntas">Preguntas</a></nav>
+  <nav aria-label="Secciones"><a href="#que-es">Qué es</a><a href="#pedir">Pedir</a><a href="#sin-marca">Sin marca</a><a href="#reglas">Reglas</a><a href="#videos">Videos</a><a href="#preguntas">Preguntas</a></nav>
   <a class="mini" data-enlace="canal">Unirme</a>
 </div></div>
 
@@ -447,7 +473,8 @@ main .hero{display:flex;flex-direction:column}
     <h2>Un canal, una comunidad y un bot que no descansa</h2>
     <dl>
       <div class="row"><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-canal"/></svg></span><div><dt>Canal</dt><dd>Aquí ves todos los stickers compartidos. Tocas tu favorito y lo guardas.</dd></div></div>
-      <div class="row"><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gente"/></svg></span><div><dt>Comunidad</dt><dd>Aquí haces tus propios stickers con videos, fotos y enlaces. Son varios grupos de WhatsApp: Enlaces, Videos, Recortes y General.</dd></div></div>
+      <div class="row"><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-video"/></svg></span><div><dt>Canal de videos</dt><dd>El Canal De Vídeos De Tiktok JB: videos de TikTok sin marca de agua. <a data-enlace="canalvideos">Seguir el canal</a></dd></div></div>
+      <div class="row"><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gente"/></svg></span><div><dt>Comunidad</dt><dd>Aquí haces tus propios stickers con videos, fotos y enlaces. Son varios grupos de WhatsApp: Enlaces, Videos, Recortes y General, y ahora también Descargar Videos y Videos sin marca.</dd></div></div>
       <div class="row"><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bot"/></svg></span><div><dt>IRIS 🤖</dt><dd>El bot que los hace solo. Recibe tu video o tu enlace de TikTok y lo convierte en sticker.</dd></div></div>
     </dl>
   </div>
@@ -470,6 +497,40 @@ main .hero{display:flex;flex-direction:column}
     <article class="way"><header><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-son"/></svg></span><h3>Stickers con audio</h3></header>
       <ol><li>Sube el volumen y quita el modo silencio.</li><li>Busca un sticker con audio en el chat.</li><li>Tócalo y se escucha.</li></ol></article>
   </div>
+</div></section>
+
+<section class="band" id="sin-marca"><div class="in">
+  <h2>🎬 Videos de TikTok sin marca de agua</h2>
+  <p class="lead">Ahora IRIS también te baja videos de TikTok sin marca de agua, listos para guardar y compartir.</p>
+  <div class="sm">
+    <div>
+      <h3>Cómo funciona</h3>
+      <ol class="sm-pasos" style="margin-top:18px">
+        <li><span class="dot" aria-hidden="true">🔗</span><span>Entra al grupo <b>Descargar Videos</b> de la comunidad y pega el enlace de un video de TikTok.</span></li>
+        <li><span class="dot" aria-hidden="true">⏳</span><span>IRIS reacciona a tu mensaje mientras baja el video.</span></li>
+        <li><span class="dot" aria-hidden="true">🎞️</span><span>El video llega sin marca de agua al grupo <b>Videos sin marca</b>.</span></li>
+        <li><span class="dot" aria-hidden="true">📢</span><span>También se publica en el <b>Canal De Vídeos De Tiktok JB</b>.</span></li>
+      </ol>
+      <div class="reac">
+        <h3>Lo que significan las reacciones de IRIS</h3>
+        <ul><li>⏳ bajando</li><li>✅ listo</li><li>🙈 no permitido</li><li>📦 muy pesado (más de 60 MB)</li><li>❌ no se pudo bajar</li></ul>
+      </div>
+    </div>
+    <div class="sm-der">
+      <article class="destacado">
+        <small>Canal nuevo</small>
+        <h3>Canal De Vídeos De Tiktok JB</h3>
+        <p>Videos de TikTok sin marca de agua.</p>
+        <a class="btn b3" data-enlace="canalvideos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-canal"/></svg> Seguir el canal</a>
+      </article>
+      <div class="grupos">
+        <article class="grupo"><h3>🔗 Descargar Videos</h3><p>Aquí pegas el enlace de TikTok. Se puede escribir y conversar.</p><a class="btn b2" data-enlace="descargar">Entrar al grupo</a></article>
+        <article class="grupo"><h3>🎬 Videos sin marca</h3><p>Aquí llegan los videos ya descargados. Solo IRIS publica.</p><a class="btn b2" data-enlace="sinmarca">Entrar al grupo</a></article>
+      </div>
+    </div>
+  </div>
+  <p class="nota">🚫 No se publica contenido sexual, violento ni ofensivo: IRIS lo revisa y lo bloquea.</p>
+  <p class="dona">💜 Donaciones: llave Bre-B (Colombia) <b>@JBIRIS</b></p>
 </div></section>
 
 <section class="band orange" id="reglas"><div class="in">
@@ -537,7 +598,10 @@ main .hero{display:flex;flex-direction:column}
 const ENLACES = {
   canal:     "https://whatsapp.com/channel/0029VbDTyezDDmFNuYDry73R",
   comunidad: "https://chat.whatsapp.com/Lk0V57ESAMx4VDkW7FAu9V",
-  tiktok:    "https://www.tiktok.com/@canaldestickerjb"
+  tiktok:    "https://www.tiktok.com/@canaldestickerjb",
+  canalvideos: "https://whatsapp.com/channel/0029VbEINqvCHDylSzRsLK35",   // Canal De Vídeos De Tiktok JB
+  descargar:   "https://chat.whatsapp.com/FIXRN7TlXWr67YCS7sIP5j",        // grupo Descargar Videos
+  sinmarca:    "https://chat.whatsapp.com/BlXdDEb0cQJG2KSepeQbvF"         // grupo Videos sin marca
 };
 
 /* Las tarjetas que todavía dicen PEGA_AQUI no se muestran: aparecen solas al poner su enlace.
@@ -595,7 +659,7 @@ const CONTADOR = "stickersjb";
      para salir al navegador del celular; al llegar con #ir-canal o #ir-comunidad entra directo. */
   const enTikTok = /musical_ly|bytedancewebview|bytelocale|trill_|tiktok|aweme|ttwebview/i.test(navigator.userAgent);
   let salir = null;
-  const destino = (location.hash.match(/^#ir-(canal|comunidad)$/) || [])[1];
+  const destino = (location.hash.match(/^#ir-(canal|comunidad|canalvideos|descargar|sinmarca)$/) || [])[1];
   if (enTikTok) {
     const android = /android/i.test(navigator.userAgent);
     const salida = document.getElementById("salida"), estado = salida.querySelector("[role=status]"), abrir = document.getElementById("salida-abrir");
@@ -604,13 +668,14 @@ const CONTADOR = "stickersjb";
     const mostrar = k => {
       url = ENLACES[k];
       estado.textContent = "";
-      document.getElementById("salida-n").textContent = k === "canal" ? "el canal" : "la comunidad";
+      document.getElementById("salida-n").textContent = { canal: "el canal", comunidad: "la comunidad", canalvideos: "el canal de videos", descargar: "el grupo Descargar Videos", sinmarca: "el grupo Videos sin marca" }[k];
       const sin = url.replace("https://", "");
       abrir.href = android ? "intent://" + sin + "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end" : "x-safari-https://" + sin;
       history.replaceState(null, "", "#ir-" + k);
       if (!salida.open) salida.showModal();
     };
     salir = mostrar;
+    document.querySelectorAll('[data-enlace="canalvideos"],[data-enlace="descargar"],[data-enlace="sinmarca"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); mostrar(a.dataset.enlace); }));
     abrir.addEventListener("click", () => setTimeout(() => { if (!document.hidden) estado.textContent = "TikTok no dejó abrirlo. Usa los ••• de arriba."; }, 1500));
     document.getElementById("salida-copiar").addEventListener("click", async () => {
       let ok = false;
