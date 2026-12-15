@@ -197,6 +197,21 @@ details p{color:var(--soft);padding:0 34px 20px 2px;max-width:66ch}
 #vistas div small{display:block;margin-top:6px;font-size:13px;color:var(--soft)}
 #vistas[hidden]{display:none}
 #fija{display:none}
+/* aviso del canal de videos, dentro de la planilla */
+.anuncio{appearance:none;border:0;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px;width:min(560px,100%);margin:18px auto 4px;padding:10px 16px 10px 10px;border-radius:22px;background:#fff;color:var(--on);font:inherit;text-align:left;box-shadow:6px 8px 0 rgba(27,12,7,.28);overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation;animation:baila 3.2s ease-in-out infinite}
+.anuncio::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(240,78,35,.18) 50%,transparent 65%);transform:translateX(-100%);animation:brillo 3.2s ease-in-out infinite;pointer-events:none}
+.anuncio .cl{width:64px;height:64px;flex:none;overflow:visible}
+.anuncio span{flex:1;display:grid;gap:3px}
+.anuncio small{justify-self:start;padding:2px 9px;border-radius:99px;background:var(--or);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.anuncio b{font-family:var(--disp);font-weight:800;font-size:19px;line-height:1.15}
+.anuncio .fl{width:30px;height:30px;flex:none;fill:none;stroke:var(--or2);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;animation:empuja 1.1s ease-in-out infinite}
+.anuncio:active{scale:.97}
+.clac{transform-box:fill-box;transform-origin:0% 100%;animation:clac 3.2s ease-in-out infinite}
+@keyframes baila{0%,60%,100%{rotate:-1.2deg;translate:0 0}68%{rotate:1.8deg;translate:0 -5px}76%{rotate:-2.2deg;translate:0 -2px}84%{rotate:.8deg;translate:0 0}}
+@keyframes brillo{0%,55%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+@keyframes clac{0%,60%,78%,100%{transform:none}66%{transform:rotate(-14deg)}72%{transform:rotate(2deg)}}
+@keyframes empuja{50%{translate:5px 0}}
+@media(max-width:700px){.anuncio{margin:12px auto 2px}.anuncio .cl{width:54px;height:54px}.anuncio b{font-size:17px}}
 /* videos sin marca de agua */
 .sm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:start;margin-top:32px}
 .sm h3{font-size:22px}
@@ -239,6 +254,7 @@ details p{color:var(--soft);padding:0 34px 20px 2px;max-width:66ch}
 #explica ul{list-style:none;margin:16px 0 18px;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
 #explica li{display:grid;justify-items:center;align-content:start;gap:6px;padding:13px 6px;border-radius:16px;background:#f9e6df;font-weight:800;font-size:15px;line-height:1.2;text-align:center}
 #explica li .ic{color:#c4350f}
+#explica li .emo{font-size:23px;line-height:26px}
 #explica .otro{display:block;width:100%;min-height:48px;margin-top:4px;border:0;background:none;color:var(--on);font:600 16px Figtree,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #explica button:focus-visible,#explica a:focus-visible{outline-color:var(--on)}
 @media(max-width:700px){#explica{margin:auto auto 12px}}
@@ -287,7 +303,7 @@ main .hero{display:flex;flex-direction:column}
 #fija .btn{min-height:50px;font-size:18.7px;padding:8px 10px;border-radius:15px}
 #aviso{bottom:88px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.st,.st.on svg,.st.nuevo svg,.ojo,.mira,.bom,#salida .sube svg,#explica[open]{animation:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.st,.st.on svg,.st.nuevo svg,.ojo,.mira,.bom,#salida .sube svg,#explica[open],.anuncio,.anuncio::after,.anuncio .fl,.clac{animation:none}}
 </style>
 </head>
 <body>
@@ -387,6 +403,15 @@ main .hero{display:flex;flex-direction:column}
 <path d="M134 54 172 76 158 100 120 78z" fill="#5a4143"/><circle cx="108" cy="146" r="74" fill="#33262b"/><path d="M58 120q10-26 34-34" fill="none" stroke="#8b7a80" stroke-width="10" stroke-linecap="round"/>
 <path d="M66 128l32 12M150 128l-32 12" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="84" cy="152" r="12" fill="#fff"/><circle cx="132" cy="152" r="12" fill="#fff"/><circle cx="87" cy="153" r="6" fill="#1b0c07"/><circle cx="129" cy="153" r="6" fill="#1b0c07"/><path d="M86 188q22-18 44 0" fill="none" stroke="#F04E23" stroke-width="8" stroke-linecap="round"/>
 </symbol>
+<g id="k-claqueta"><rect x="32" y="96" width="176" height="118" rx="18"/><path d="M28 92 36 50 200 22 208 64z" stroke-linejoin="round"/></g>
+<symbol id="s-claqueta" viewBox="0 0 240 240" overflow="visible">
+<use href="#k-claqueta" class="sh" transform="translate(6 9)"/><use href="#k-claqueta" class="cut"/>
+<rect x="32" y="96" width="176" height="118" rx="18" fill="#2b2233"/><rect x="32" y="96" width="176" height="26" rx="6" fill="#3d3247"/>
+<path d="M44 102h22l-10 14H34zM88 102h22l-10 14H78zM132 102h22l-10 14h-22zM176 102h22l-10 14h-22z" fill="#fff"/>
+<g class="clac"><path d="M28 92 36 50 200 22 208 64z" fill="#2b2233"/><path d="M52 47 68 84 92 80 76 43zM116 36l16 37 24-4-16-37zM180 26l16 37 12-2-6-37z" fill="#fff"/></g>
+<circle cx="88" cy="156" r="13" fill="#fff"/><circle cx="152" cy="156" r="13" fill="#fff"/><circle class="ojo" cx="91" cy="158" r="7" fill="#1b0c07"/><circle class="ojo" cx="155" cy="158" r="7" fill="#1b0c07"/>
+<path d="M104 182q16 14 32 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><ellipse cx="64" cy="180" rx="10" ry="6" fill="#F04E23" opacity=".8"/><ellipse cx="176" cy="180" rx="10" ry="6" fill="#F04E23" opacity=".8"/>
+</symbol>
 <g id="k-corazon"><path d="M120 212C14 148 16 40 78 40q28 0 42 28 14-28 42-28c62 0 64 108-42 172z"/></g>
 <symbol id="s-corazon" viewBox="0 0 240 240" overflow="visible">
 <use href="#k-corazon" class="sh" transform="translate(6 9)"/><use href="#k-corazon" class="cut"/>
@@ -428,6 +453,8 @@ main .hero{display:flex;flex-direction:column}
 <g id="i-video"><rect x="2.500" y="5.500" width="13" height="13" rx="3"/><path d="M15.500 10.500 21.500 7v10l-6-3.500"/></g>
 <g id="i-foto"><rect x="3" y="4" width="18" height="16" rx="3.500"/><circle cx="8.500" cy="9.500" r="1.600"/><path d="m4 17.500 5-4.500 3.500 3 3.500-4 4.500 4.500"/></g>
 <g id="i-estrella"><path d="m12 3 2.750 5.700 6.250.850-4.550 4.350 1.100 6.200L12 17.100 6.450 20.100l1.100-6.200L3 9.550l6.250-.850z"/></g>
+<g id="i-bajar"><path d="M12 3.500v11M7 10l5 5 5-5M4.500 19.500h15"/></g>
+<g id="i-compartir"><path d="M14 4.500 21 11l-7 6.500V14c-5.500 0-8.500 1.800-11 5.500.500-6.500 4-10.500 11-11.300z"/></g>
 <g id="i-ojo"><path d="M2 12q4-7 10-7t10 7q-4 7-10 7T2 12z"/><circle cx="12" cy="12" r="3"/></g>
 </defs></svg>
 
@@ -458,6 +485,11 @@ main .hero{display:flex;flex-direction:column}
       <button class="st" type="button" style="--r:-5deg;--y:-8px" data-son="ojos" aria-label="Sticker de ojos de anime. Tocar para escucharlo"><svg viewBox="0 0 240 240"><use href="#s-ojos"/></svg></button>
       <button class="st" type="button" style="--r:8deg;--y:16px" data-son="radio" aria-label="Sticker de una grabadora. Tocar para escucharlo"><svg viewBox="0 0 240 240"><use href="#s-radio"/></svg></button>
     </div>
+    <button class="anuncio" type="button" data-explica="canalvideos" aria-haspopup="dialog">
+      <svg class="cl" viewBox="0 0 240 240" aria-hidden="true"><use href="#s-claqueta"/></svg>
+      <span><small>Nuevo</small><b>Canal de videos de TikTok sin marca de agua</b></span>
+      <svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
     <div class="pie-hoja">
       <p class="hint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-son"/></svg><span id="cuenta">Toca y escucha</span></p>
       <details id="vistas" hidden>
@@ -627,7 +659,7 @@ const EXPLICA = {
     cosas: [["video", "Con videos"], ["foto", "Con fotos"], ["link", "Con enlaces"]],
     dibujos: ["perro", "iris", "jaja"],
     boton: "Entrar a la comunidad",
-    otro: "Ver para qué es el canal"
+    otro: "Ver para qué es el canal", otroK: "canal"
   },
   canal: {
     titulo: "En el canal ves todos los stickers",
@@ -635,7 +667,31 @@ const EXPLICA = {
     cosas: [["ojo", "Ver todos los stickers"], ["estrella", "Guardar tu favorito"]],
     dibujos: ["rana", "gato", "corazon"],
     boton: "Entrar al canal",
-    otro: "Ver para qué es la comunidad"
+    otro: "Ver para qué es la comunidad", otroK: "comunidad"
+  },
+  canalvideos: {
+    titulo: "En el canal de videos ves los videos sin marca",
+    texto: "Aquí IRIS publica los videos de TikTok ya descargados, sin marca de agua y listos para guardar y compartir.",
+    cosas: [["video", "Sin marca de agua"], ["bajar", "Listos para guardar"], ["compartir", "Para compartir"]],
+    dibujos: ["gato", "claqueta", "cohete"],
+    boton: "Seguir el canal",
+    otro: "Ver cómo pedir un video", otroK: "descargar"
+  },
+  descargar: {
+    titulo: "En Descargar Videos pides tu video",
+    texto: "Pega el enlace de un video de TikTok e IRIS te lo baja sin marca de agua. Aquí se puede escribir y conversar.",
+    cosas: [["link", "Pega el enlace"], ["⏳", "IRIS lo baja"], ["🎞️", "Llega sin marca"]],
+    dibujos: ["perro", "claqueta", "reloj"],
+    boton: "Entrar al grupo",
+    otro: "Ver para qué es Videos sin marca", otroK: "sinmarca"
+  },
+  sinmarca: {
+    titulo: "En Videos sin marca llegan los videos",
+    texto: "Aquí llegan los videos ya descargados, sin marca de agua. Solo IRIS publica, así el grupo queda ordenado.",
+    cosas: [["video", "Videos listos"], ["bajar", "Guárdalos"], ["🤖", "Solo IRIS publica"]],
+    dibujos: ["fantasma", "claqueta", "corazon"],
+    boton: "Entrar al grupo",
+    otro: "Ver el canal de videos", otroK: "canalvideos"
   }
 };
 
@@ -675,7 +731,6 @@ const CONTADOR = "stickersjb";
       if (!salida.open) salida.showModal();
     };
     salir = mostrar;
-    document.querySelectorAll('[data-enlace="canalvideos"],[data-enlace="descargar"],[data-enlace="sinmarca"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); mostrar(a.dataset.enlace); }));
     abrir.addEventListener("click", () => setTimeout(() => { if (!document.hidden) estado.textContent = "TikTok no dejó abrirlo. Usa los ••• de arriba."; }, 1500));
     document.getElementById("salida-copiar").addEventListener("click", async () => {
       let ok = false;
@@ -709,19 +764,20 @@ const CONTADOR = "stickersjb";
     });
     explica.querySelector("h2").textContent = x.titulo;
     explica.querySelector("p").textContent = x.texto;
-    explica.querySelector("ul").innerHTML = x.cosas.map(c => `<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${esc(c[0])}"/></svg>${esc(c[1])}</li>`).join("");
+    explica.querySelector("ul").innerHTML = x.cosas.map(c => `<li>${/^[a-z]+$/.test(c[0]) ? `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${c[0]}"/></svg>` : `<span class="emo" aria-hidden="true">${esc(c[0])}</span>`}${esc(c[1])}</li>`).join("");
     ir.textContent = x.boton;
     ir.href = ENLACES[k]; ir.target = "_blank"; ir.rel = "noopener";
     otro.textContent = x.otro;
     if (!explica.open) explica.showModal();
     explica.scrollTop = 0;
   };
-  document.querySelectorAll('[data-enlace="canal"],[data-enlace="comunidad"]').forEach(a => {
-    if (!listo(ENLACES[a.dataset.enlace])) return;
+  document.querySelectorAll("[data-enlace],[data-explica]").forEach(a => {
+    const k = a.dataset.explica || a.dataset.enlace;
+    if (!EXPLICA[k] || !listo(ENLACES[k])) return;
     a.setAttribute("aria-haspopup", "dialog");
-    a.addEventListener("click", e => { e.preventDefault(); explicar(a.dataset.enlace); });
+    a.addEventListener("click", e => { e.preventDefault(); explicar(k); });
   });
-  otro.addEventListener("click", () => { explicar(cual === "canal" ? "comunidad" : "canal"); ir.focus({ preventScroll: true }); });
+  otro.addEventListener("click", () => { explicar(EXPLICA[cual].otroK); ir.focus({ preventScroll: true }); });
   ir.addEventListener("click", e => { if (salir) e.preventDefault(); explica.close(); if (salir) salir(cual); });
   explica.addEventListener("click", e => { if (e.target === explica || e.target.closest(".cerrar")) explica.close(); });
 
