@@ -71,6 +71,8 @@ svg{display:block}
 .b2:hover{background:#ffe9e1}
 .b3{background:var(--on);color:#fff}
 .b3:hover{background:#321a12}
+.b5{background:var(--up);color:#fff;box-shadow:inset 0 0 0 2px var(--or)}
+.b5:hover{background:#33211f}
 
 /* planilla de stickers */
 .sheet{overflow-x:clip;margin:0 calc(-1*max(5vw,18px));padding:26px max(4vw,14px) 20px;background:var(--or) radial-gradient(circle,var(--or2) 2.2px,transparent 2.7px) 0 0/18px 18px;color:var(--on)}
@@ -162,12 +164,12 @@ button.thumb{appearance:none;border:0;cursor:pointer;width:100%;color:inherit;fo
 #cine .fila{display:flex;gap:10px;margin-top:12px}
 /* bienvenida: el mismo reproductor, con título y botones para entrar */
 #cine .hola-t{color:#fff;font-size:22px;text-align:center;margin:0 0 12px}
-#cine .unir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+#cine .unir{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
 #cine .unir a{display:grid;place-items:center;min-height:52px;padding:4px;border-radius:15px;background:#fff;color:var(--on);font:800 16.5px Figtree,system-ui,sans-serif;text-decoration:none;text-align:center;line-height:1.1}
 #cine .unir a.u1{background:var(--or);color:#fff}
 #cine .unir[hidden],#cine .hola-t[hidden]{display:none}
 @media(max-width:360px){#cine .unir a{font-size:14.5px}#cine .hola-t{font-size:20px}}
-#cine.hola .marco{height:min(480px,calc(100dvh - 270px));min-height:260px}
+#cine.hola .marco{height:min(480px,calc(100dvh - 330px));min-height:210px}
 #cine.hola .fila{margin-top:8px}
 #cine.hola .fila a,#cine.hola .fila button{min-height:46px;font-size:16px;background:#3a2a29;color:#fff}
 #cine iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none}#cine iframe.listo{opacity:1;pointer-events:auto}
@@ -193,7 +195,7 @@ details[open] summary::after{rotate:225deg;margin-top:6px}
 details p{color:var(--soft);padding:0 34px 20px 2px;max-width:66ch}
 
 /* pie */
-.foot .btns{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px}
+.foot .btns{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px}
 .foot .by{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;margin-top:34px;font-weight:600}
 .pie-hoja{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;max-width:1180px;margin:12px auto 0}
 .pie-hoja .hint{margin:0}
@@ -309,9 +311,9 @@ main .hero{display:flex;flex-direction:column}
 .rules{gap:20px}.rules>div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center}.rules .e{width:64px;height:64px;font-size:32px;margin:0}
 .way{padding:20px}
 .uno .vid{grid-template-columns:minmax(0,1fr)}.uno .thumb{min-height:250px}.uno .thumb>svg{width:190px}.uno .ver{align-self:stretch;justify-content:center}
-#fija{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;position:fixed;inset:auto 0 0;z-index:6;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+#fija{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:8px;position:fixed;inset:auto 0 0;z-index:6;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
 #fija.on{transform:none;visibility:visible}
-#fija .btn{min-height:50px;font-size:18.7px;padding:8px 10px;border-radius:15px}
+#fija .btn{min-height:50px;font-size:17px;padding:8px 4px;border-radius:15px}
 #aviso{bottom:88px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.st,.st.on svg,.st.nuevo svg,.ojo,.mira,.bom,#salida .sube svg,#explica[open],.anuncio,.anuncio::after,.anuncio .fl,.clac{animation:none}}
@@ -485,6 +487,7 @@ main .hero{display:flex;flex-direction:column}
       <div class="btns">
         <a class="btn b1" data-enlace="canal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-canal"/></svg>Unirme al canal</a>
         <a class="btn b2" data-enlace="comunidad"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gente"/></svg>Unirme a la comunidad</a>
+        <a class="btn b5" data-enlace="canalvideos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-video"/></svg>Canal de videos sin marca</a>
       </div>
     </div>
   </div>
@@ -516,7 +519,7 @@ main .hero{display:flex;flex-direction:column}
     <h2>Un canal, una comunidad y un bot que no descansa</h2>
     <dl>
       <div class="row"><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-canal"/></svg></span><div><dt>Canales de stickers</dt><dd>Aquí ves todos los stickers compartidos. Tocas tu favorito y lo guardas. Tenemos dos: <a data-enlace="canal1">Canal 1</a> y <a data-enlace="canal">Canal 2</a>.</dd></div></div>
-      <div class="row"><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-video"/></svg></span><div><dt>Canal de videos</dt><dd>El Canal De Vídeos De Tiktok JB: videos de TikTok sin marca de agua. <a data-enlace="canalvideos">Seguir el canal</a></dd></div></div>
+      <div class="row"><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-video"/></svg></span><div><dt>Canal de videos</dt><dd>El Canal De Vídeos De Tiktok JB: solo videos de TikTok, con buena calidad y sin marca de agua. <a data-enlace="canalvideos">Seguir el canal</a></dd></div></div>
       <div class="row"><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gente"/></svg></span><div><dt>Comunidad</dt><dd>Aquí haces tus propios stickers con videos, fotos y enlaces. Son varios grupos de WhatsApp: Enlaces, Videos, Recortes y General, y ahora también Descargar Videos y Videos sin marca.</dd></div></div>
       <div class="row"><span class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bot"/></svg></span><div><dt>IRIS 🤖</dt><dd>El bot que los hace solo. Recibe tu video o tu enlace de TikTok y lo convierte en sticker.</dd></div></div>
     </dl>
@@ -614,11 +617,12 @@ main .hero{display:flex;flex-direction:column}
   <div class="btns">
     <a class="btn b3" data-enlace="canal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-canal"/></svg>Unirme al canal</a>
     <a class="btn b2" data-enlace="comunidad"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gente"/></svg>Unirme a la comunidad</a>
+    <a class="btn b2" data-enlace="canalvideos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-video"/></svg>Canal de videos sin marca</a>
     <a class="btn b3" data-enlace="tiktok"><svg class="lt" viewBox="0 0 64 64" aria-hidden="true"><use href="#marca-tt"/></svg>Seguir en TikTok</a>
   </div>
   <div class="by"><span>Hecho con 💜 por JB</span><a href="#inicio">Volver arriba</a></div>
 </div></footer>
-<div id="fija"><a class="btn b1" data-enlace="canal">Canal</a><a class="btn b2" data-enlace="comunidad">Comunidad</a></div>
+<div id="fija"><a class="btn b1" data-enlace="canal">Canal</a><a class="btn b5" data-enlace="canalvideos">Videos</a><a class="btn b2" data-enlace="comunidad">Comunidad</a></div>
 <dialog id="explica" aria-labelledby="explica-t">
   <div class="tira"><svg aria-hidden="true"><use/></svg><svg aria-hidden="true"><use/></svg><svg aria-hidden="true"><use/></svg><button class="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button></div>
   <div class="txt"><h2 id="explica-t"></h2><p></p><ul></ul><a class="btn b1" id="explica-ir2" hidden></a><a class="btn b1" id="explica-ir"></a><button class="otro" type="button"></button></div>
@@ -630,7 +634,7 @@ main .hero{display:flex;flex-direction:column}
   <p role="status"></p>
   <div class="btns"><button class="btn b4" type="button" id="salida-copiar">Copiar el enlace</button><a class="btn b4" id="salida-abrir">Probar abrir WhatsApp ya</a><button class="btn x" type="button" id="salida-cerrar">Cerrar</button></div>
 </dialog>
-<dialog id="cine" aria-label="Video"><h2 class="hola-t" hidden>¡Mira cómo pedir stickers de los comentarios!</h2><div class="marco"><p role="status">Cargando el video…</p></div><div class="unir" hidden><a class="u1" data-directo="canal1">Canal 1</a><a class="u1" data-directo="canal">Canal 2</a><a data-directo="comunidad">Comunidad</a></div><div class="fila"><a target="_blank" rel="noopener">Ver en TikTok</a><button type="button">Cerrar</button></div></dialog>
+<dialog id="cine" aria-label="Video"><h2 class="hola-t" hidden>¡Mira cómo pedir stickers de los comentarios!</h2><div class="marco"><p role="status">Cargando el video…</p></div><div class="unir" hidden><a class="u1" data-directo="canal1">Canal 1</a><a class="u1" data-directo="canal">Canal 2</a><a data-directo="canalvideos">Canal de videos</a><a data-directo="comunidad">Comunidad</a></div><div class="fila"><a target="_blank" rel="noopener">Ver en TikTok</a><button type="button">Cerrar</button></div></dialog>
 <div id="lluvia" aria-hidden="true"></div>
 <div id="aviso" role="status"></div>
 
@@ -684,8 +688,8 @@ const EXPLICA = {
   },
   canalvideos: {
     titulo: "En el canal de videos ves los videos sin marca",
-    texto: "Aquí IRIS publica los videos de TikTok ya descargados, sin marca de agua y listos para guardar y compartir.",
-    cosas: [["video", "Sin marca de agua"], ["bajar", "Listos para guardar"], ["compartir", "Para compartir"]],
+    texto: "Es solo de videos de TikTok, con buena calidad y sin marca de agua. IRIS los publica listos para guardar y compartir.",
+    cosas: [["estrella", "Buena calidad"], ["video", "Sin marca de agua"], ["bajar", "Listos para guardar"]],
     dibujos: ["gato", "claqueta", "cohete"],
     boton: "Seguir el canal",
     otro: "Ver cómo pedir un video", otroK: "descargar"
